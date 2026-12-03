@@ -1,8 +1,7 @@
 <packet ePacketType = "PAKCC_MEMO">
     <documentation>A memo reply (`wsv_MEMO`, `MEMO_REPLY_*`): how many memos
-        are kept, some of them (a page; the client asks again while it
-        expects more), or how sending one went. Each memo carries its id, for
-        deleting it (`PAKCS_MEMO` DELETE).</documentation>
+        were received, some of them (a page; the client asks again while it
+        expects more), or how sending one went.</documentation>
     <include path = "string" system = "true" />
 
     <element name = "type" type = "MemoReply" />
@@ -36,7 +35,6 @@
 
     <complexType name = "Memo">
         <sequence>
-            <element name = "id" type = "uint32_t" />
             <element name = "date" type = "uint32_t" />
             <element name = "source" type = "std::string" />
             <element name = "message" type = "std::string" />
