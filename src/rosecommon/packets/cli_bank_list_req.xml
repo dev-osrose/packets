@@ -1,8 +1,10 @@
 <packet ePacketType = "PAKCS_BANK_LIST_REQ">
     <!-- The client sends the password only when it has one: the body may
-         end after the request. -->
+         end after the request, so the password is a list that runs to the
+         end of the packet, empty or one. A plain string fails to read when
+         there is none. -->
     <element name = "request" type = "BankListRequest" />
-    <element name = "password" type = "std::string" ref = "true" />
+    <element name = "password" type = "std::string" occurs = "unbounded" default = "{}" />
 
     <simpleType name = "BankListRequest">
         <restriction base = "uint8_t">
