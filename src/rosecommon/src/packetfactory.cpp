@@ -4,30 +4,43 @@
 
 #include "cli_accept_req.h"
 #include "cli_alive.h"
+#include "cli_appraisal_req.h"
 #include "cli_attack.h"
+#include "cli_bank_list_req.h"
+#include "cli_bank_move_item.h"
+#include "cli_bank_move_money.h"
 #include "cli_change_map_req.h"
 #include "cli_channel_list_req.h"
 #include "cli_char_list_req.h"
 #include "cli_craft_enhance_req.h"
+#include "cli_craft_req.h"
+#include "cli_craft_status.h"
 #include "cli_create_char_req.h"
 #include "cli_delete_char_req.h"
 #include "cli_drop_item.h"
 #include "cli_equip_item.h"
 #include "cli_equip_item_ride.h"
+#include "cli_hotbar_set_icon_req.h"
 #include "cli_hp_req.h"
 #include "cli_join_server_req.h"
 #include "cli_login_req.h"
 #include "cli_mouse_cmd.h"
 #include "cli_normal_chat.h"
+#include "cli_pickup_item_req.h"
+#include "cli_repair_npc.h"
+#include "cli_repair_use_item.h"
+#include "cli_ride_request.h"
 #include "cli_stat_add_req.h"
 #include "cli_revive_req.h"
 #include "cli_select_char_req.h"
 #include "cli_shout_chat.h"
+#include "cli_store_trade_req.h"
 #include "cli_toggle_move.h"
 #include "cli_set_animation.h"
 #include "cli_srv_select_req.h"
 #include "cli_stop_moving.h"
 #include "cli_teleport_req.h"
+#include "cli_use_item.h"
 #include "cli_whisper_chat.h"
 #include "cli_equip_projectile.h"
 #include "isc_alive.h"
@@ -81,12 +94,19 @@ using namespace RoseCommon::Packet;
 void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_ACCEPT_REQ, CliAcceptReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_ALIVE, CliAlive);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_APPRAISAL_REQ, CliAppraisalReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_ATTACK, CliAttack);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_BANK_LIST_REQ, CliBankListReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_BANK_MOVE_ITEM, CliBankMoveItem);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_BANK_MOVE_MONEY, CliBankMoveMoney);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_CHANGE_MAP_REQ, CliChangeMapReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_CHANNEL_LIST_REQ, CliChannelListReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_CHAR_LIST_REQ, CliCharListReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CRAFT_REQ, CliCraftReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CRAFT_STATUS, CliCraftStatus);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_CREATE_CHAR_REQ, CliCreateCharReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_DELETE_CHAR_REQ, CliDeleteCharReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_HOTBAR_SET_ICON_REQ, CliHotbarSetIconReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_HP_REQ, CliHpReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_EQUIP_ITEM_RIDE, CliEquipItemRide);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_DROP_ITEM, CliDropItem);
@@ -95,6 +115,11 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_LOGIN_REQ, CliLoginReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_MOUSE_CMD, CliMouseCmd);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_NORMAL_CHAT, CliNormalChat);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_PICKUP_ITEM_REQ, CliPickupItemReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_REPAIR_NPC, CliRepairNpc);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_REPAIR_USE_ITEM, CliRepairUseItem);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_RIDE_REQUEST, CliRideRequest);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_STORE_TRADE_REQ, CliStoreTradeReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_TOGGLE_MOVE, CliToggleMove);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SET_ANIMATION, CliSetAnimation);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_REVIVE_REQ, CliReviveReq);
@@ -104,6 +129,7 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_STOP_MOVING, CliStopMoving);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_STAT_ADD_REQ, CliStatAddReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_TELEPORT_REQ, CliTeleportReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_USE_ITEM, CliUseItem);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_WHISPER_CHAT, CliWhisperChat);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_EQUIP_PROJECTILE, CliEquipProjectile);
     REGISTER_RECV_PACKET(ePacketType::ISC_ALIVE, IscAlive);
