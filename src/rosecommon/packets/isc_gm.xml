@@ -1,0 +1,21 @@
+<packet ePacketType = "ISC_GM">
+    <element name = "action" type = "Action" />
+    <element name = "gm" type = "std::string" ref = "true" />
+    <element name = "gmLevel" type = "uint16_t" />
+    <element name = "minutes" type = "uint16_t" />
+    <element name = "map" type = "uint16_t" />
+    <element name = "x" type = "float" />
+    <element name = "y" type = "float" />
+    <element name = "text" type = "std::string" ref = "true" />
+
+    <simpleType name = "Action">
+        <restriction base = "uint8_t">
+            <enumeration value = "GOTO" />
+            <enumeration value = "SUMMON" />
+            <enumeration value = "KICK" />
+            <enumeration value = "MUTE" />
+            <enumeration value = "UNMUTE" />
+            <enumeration value = "ANSWER" />
+        </restriction>
+    </simpleType>
+</packet>
