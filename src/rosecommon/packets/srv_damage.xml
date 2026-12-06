@@ -1,16 +1,23 @@
 <packet ePacketType = "PAKWC_DAMAGE">
+    <documentation>A hit (`gsv_DAMAGE`). A killing one may carry what the kill dropped
+        (`tag_DROPITEM`): the client reads it only when the packet is that much
+        longer, so the drop is a list that runs to the end of the packet, empty
+        or one. A kill without a drop must not carry an empty one: the client
+        would put an item of type 0 on the ground.</documentation>
     <includeXml path = "item.xml" />
-
     <element name = "attackerId" type = "uint16_t" />
     <element name = "defenderId" type = "uint16_t" />
     <element name = "damage" type = "uint32_t" />
     <element name = "action" type = "uint32_t" />
+    <element name = "drop" type = "DroppedItem" occurs = "unbounded" default = "{}" />
 
-    <!-- Drop info -->
-    <element name = "x" type = "float" default = "0.f" />
-    <element name = "y" type = "float" default = "0.f" />
-    <element name = "item" type = "Item" default = "{}" />
-    <element name = "id" type = "uint16_t" default = "0" />
-    <element name = "ownerId" type = "uint16_t" default = "0" />
-
+    <complexType name = "DroppedItem">
+        <sequence>
+            <element name = "x" type = "float" default = "0.f" />
+            <element name = "y" type = "float" default = "0.f" />
+            <element name = "item" type = "Item" default = "{}" />
+            <element name = "id" type = "uint16_t" default = "0" />
+            <element name = "ownerId" type = "uint16_t" default = "0" />
+        </sequence>
+    </complexType>
 </packet>
