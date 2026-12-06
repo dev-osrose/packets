@@ -1,12 +1,13 @@
 <packet ePacketType = "PAKWC_CLEAR_STATUS">
+    <documentation>States that ended (`gsv_CLEAR_STATUS`).</documentation>
     <element name = "target" type = "uint16_t" />
-    
-    <!-- Status flags to clear, FLAG_ING_* in client -->
+
+    <!-- The status flags still on, FLAG_ING_* in the client: those it had and
+         are not here ended -->
     <element name = "status" type = "uint32_t" />
 
-    <!-- Set HP if flag FLAG_ING_HP (0x00000001) is set -->
-    <element name = "hp" type = "int16_t" />
-
-    <!-- Set MP if flag FLAG_ING_MP (0x00000002) is set -->
-    <element name = "mp" type = "int16_t" />
+    <!-- The HP now if an HP potion (FLAG_ING_HP, 0x1) ended, then the MP now if an
+         MP potion (FLAG_ING_MP, 0x2) did: a list that runs to the end of the
+         packet, none to two -->
+    <element name = "values" type = "int16_t" occurs = "unbounded" default = "{}" />
 </packet>

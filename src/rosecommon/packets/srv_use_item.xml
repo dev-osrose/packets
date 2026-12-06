@@ -1,5 +1,11 @@
 <packet ePacketType = "PAKWC_USE_ITEM">
+    <documentation>A consumable used (`gsv_USE_ITEM`). Everyone in view gets it without
+        a slot: the client shows the effect and starts its own potion. The user
+        gets it again with the bag slot (`m_btInvIDX`), its stack one less; that
+        one shows nothing. The client tells the two apart by size: the slot is a
+        list that runs to the end of the packet, empty or one. (Named `slot`, as
+        the generated getter `get_index(size_t index)` cannot take `index`.)</documentation>
     <element name = "char_id" type = "uint16_t" />
     <element name = "item_id" type = "uint16_t" />
-    <element name = "index" type = "uint8_t" />
+    <element name = "slot" type = "uint8_t" occurs = "unbounded" default = "{}" />
 </packet>
