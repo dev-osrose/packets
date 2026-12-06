@@ -1,9 +1,11 @@
 <packet ePacketType = "PAKWC_SKILL_EFFECT">
+    <documentation>Skill `id` of `source` reached `target` (`gsv_EFFECT_OF_SKILL`, the
+        client's `__KCHS_BATTLECART__` form). Bit i of `state` says whether the
+        skill's state i took; `amount` is the caster's INT, which the client works
+        the state's value out with.</documentation>
     <element name = "target" type = "uint16_t" />
     <element name = "source" type = "uint16_t" />
     <element name = "id" type = "uint16_t" />
-    <element name = "amount" type = "float" />
-    <!-- STB state id for this skill, only first two bits are used (0x00, 0x01, 0x02, 0x03)-->
+    <element name = "amount" type = "uint16_t" />
     <element name = "state" type = "uint8_t" />
 </packet>
-

@@ -1,12 +1,10 @@
 <packet ePacketType = "PAKWC_SKILL_CAST_POSITION">
-    <includeXml path = "mob_animation.xml" />
-    
+    <documentation>`source` is to use skill `id` on the spot `x`, `y`
+        (`gsv_POSITION_SKILL`). A monster's casting motion follows, as in
+        PAKWC_SKILL_CAST_SELF: empty for a player, one for a monster.</documentation>
     <element name = "source" type = "uint16_t" />
     <element name = "id" type = "int16_t" />
     <element name = "x" type = "float" />
     <element name = "y" type = "float" />
-
-    <!-- If `source` points to a MOB then this is the NPC animation id -->
-    <element name = "animation" type = "MobAnimation" default = "MobAnimation::STOP" />
+    <element name = "motion" type = "int8_t" occurs = "unbounded" default = "{}" />
 </packet>
-

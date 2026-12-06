@@ -1,9 +1,9 @@
 <packet ePacketType = "PAKWC_SKILL_CAST_SELF">
-    <includeXml path = "mob_animation.xml" />
-
+    <documentation>`target` starts skill `id` on itself (`gsv_SELF_SKILL`). A monster's
+        casting motion follows (`cNpcSkillMOTION`): the client reads it only when the
+        packet is that much longer, so it is a list that runs to the end of the
+        packet, empty for a player or one for a monster.</documentation>
     <element name = "target" type = "uint16_t" />
-    <element name = "id" type = "int8_t" />
-
-     <!-- If `source` points to a MOB then this is the NPC animation id -->
-    <element name = "animation" type = "MobAnimation" default = "MobAnimation::STOP" />
+    <element name = "id" type = "int16_t" />
+    <element name = "motion" type = "int8_t" occurs = "unbounded" default = "{}" />
 </packet>
