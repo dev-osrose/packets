@@ -57,7 +57,9 @@
 #include "srv_remove_object.h"
 #include "srv_screen_shot_time_reply.h"
 #include "srv_select_char_reply.h"
+#include "srv_repaired_from_npc.h"
 #include "srv_set_item.h"
+#include "srv_used_item_to_repair.h"
 #include "srv_set_animation.h"
 #include "srv_shout_chat.h"
 #include "srv_set_hp_and_mp.h"
@@ -139,6 +141,8 @@ void RoseCommon::register_send_packets() {
     REGISTER_SEND_PACKET(ePacketType::PAKSC_SCREEN_SHOT_TIME_REPLY, SrvScreenShotTimeReply);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_SELECT_CHAR_REPLY, SrvSelectCharReply);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_SET_ITEM, SrvSetItem);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_REPAIRED_FROM_NPC, SrvRepairedFromNpc);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_USED_ITEM_TO_REPAIR, SrvUsedItemToRepair);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_SHOUT_CHAT, SrvShoutChat);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_STAT_ADD_REPLY, SrvStatAddReply);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_SET_HP_AND_MP, SrvSetHpAndMp);
