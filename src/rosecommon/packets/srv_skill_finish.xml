@@ -1,5 +1,5 @@
 <packet ePacketType = "PAKWC_SKILL_FINISH">
+    <documentation>`target` is done with skill `id` (`gsv_RESULT_OF_SKILL`).</documentation>
     <element name = "target" type = "uint16_t" />
-    <element name = "id" type = "uint16_t" />
+    <element name = "id" type = "int16_t" />
 </packet>
-

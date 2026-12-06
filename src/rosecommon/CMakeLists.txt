@@ -227,6 +227,7 @@ set(IDL_FILES
   packets/srv_shop_open.xml
   packets/srv_shout_chat.xml
   packets/srv_skill_cancel.xml
+  packets/srv_skill_cast_position.xml
   packets/srv_skill_cast_self.xml
   packets/srv_skill_cast_target.xml
   packets/srv_skill_damage.xml

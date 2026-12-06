@@ -1,13 +1,17 @@
 <packet ePacketType = "PAKWC_SKILL_CANCEL">
+    <documentation>`target`'s skill is off (`gsv_SKILL_CANCEL`), with the client's
+        SKILL_CANCEL_* reason.</documentation>
     <element name = "target" type = "uint16_t" />
     <element name = "result" type = "SkillCancelResult" />
 
     <simpleType name = "SkillCancelResult">
         <restriction base = "uint8_t">
-            <enumeration value = "INVALID_SKILL" />
-            <enumeration value = "INVALID_TARGET" />
+            <!-- It cannot pay the skill's cost -->
+            <enumeration value = "NEED_ABILITY" id = "1" />
+            <!-- The target went before the skill started -->
+            <enumeration value = "NEED_TARGET" />
+            <!-- The target went after it started -->
             <enumeration value = "TARGET_NOT_FOUND" />
         </restriction>
     </simpleType>
 </packet>
-

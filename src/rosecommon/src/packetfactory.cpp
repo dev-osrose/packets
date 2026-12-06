@@ -30,6 +30,10 @@
 #include "cli_repair_npc.h"
 #include "cli_repair_use_item.h"
 #include "cli_ride_request.h"
+#include "cli_skill_cast_position.h"
+#include "cli_skill_cast_self.h"
+#include "cli_skill_cast_target.h"
+#include "cli_skill_level_req.h"
 #include "cli_stat_add_req.h"
 #include "cli_revive_req.h"
 #include "cli_select_char_req.h"
@@ -119,6 +123,10 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_REPAIR_NPC, CliRepairNpc);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_REPAIR_USE_ITEM, CliRepairUseItem);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_RIDE_REQUEST, CliRideRequest);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SKILL_CAST_SELF, CliSkillCastSelf);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SKILL_CAST_TARGET, CliSkillCastTarget);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SKILL_CAST_POSITION, CliSkillCastPosition);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SKILL_LEVEL_REQ, CliSkillLevelReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_STORE_TRADE_REQ, CliStoreTradeReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_TOGGLE_MOVE, CliToggleMove);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SET_ANIMATION, CliSetAnimation);
