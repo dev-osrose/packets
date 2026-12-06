@@ -1,0 +1,15 @@
+<packet ePacketType = "PAKWC_USED_ITEM_TO_REPAIR">
+    <documentation>A repair tool used (`GSV_USED_ITEM_TO_REPAIR`, a `gsv_SET_INV_ONLY`): the
+        tool's slot and the mended piece's. The client reads it under the request's
+        number, PAKCS_REPAIR_USE_ITEM.</documentation>
+    <includeXml path = "item.xml" />
+
+    <element name = "items" type = "IndexAndItem" occurs = "unbounded" occursSize = "uint8_t" default = "{}" />
+
+    <complexType name = "IndexAndItem">
+        <sequence>
+            <element name = "index" type = "uint8_t" default = "0" />
+            <element name = "item" type = "Item" default = "{}" />
+        </sequence>
+    </complexType>
+</packet>

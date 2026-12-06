@@ -204,6 +204,7 @@ set(IDL_FILES
   packets/srv_quest_reward_money.xml
   packets/srv_quest_reward_set_value.xml
   packets/srv_remove_object.xml
+  packets/srv_repaired_from_npc.xml
   packets/srv_revive_reply.xml
   packets/srv_ride_state_change.xml
   packets/srv_ride_request.xml
@@ -250,6 +251,7 @@ set(IDL_FILES
   packets/srv_update_name.xml
   packets/srv_update_npc.xml
   packets/srv_use_item.xml
+  packets/srv_used_item_to_repair.xml
   packets/srv_whisper_chat.xml
 )
 

@@ -1,0 +1,16 @@
+<packet ePacketType = "PAKWC_REPAIRED_FROM_NPC">
+    <documentation>An NPC's repair done (`GSV_REPAIRED_FROM_NPC`, a `gsv_SET_MONEYnINV`): the
+        money left and the mended piece. The client reads it under the request's
+        number, PAKCS_REPAIR_NPC.</documentation>
+    <includeXml path = "item.xml" />
+
+    <element name = "zuly" type = "int64_t" />
+    <element name = "items" type = "IndexAndItem" occurs = "unbounded" occursSize = "uint8_t" default = "{}" />
+
+    <complexType name = "IndexAndItem">
+        <sequence>
+            <element name = "index" type = "uint8_t" default = "0" />
+            <element name = "item" type = "Item" default = "{}" />
+        </sequence>
+    </complexType>
+</packet>

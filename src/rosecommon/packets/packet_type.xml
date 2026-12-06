@@ -258,6 +258,13 @@
             <enumeration value = "PAKWC_EQUIP_ITEM_RIDE" />
             <enumeration value = "PAKCS_REPAIR_USE_ITEM" />
             <enumeration value = "PAKCS_REPAIR_NPC" />
+            <!-- The replies come back under their requests' numbers -->
+            <enumeration value = "PAKWC_USED_ITEM_TO_REPAIR" id = "0x5A6">
+                <documentation>The same as PAKCS_REPAIR_USE_ITEM.</documentation>
+            </enumeration>
+            <enumeration value = "PAKWC_REPAIRED_FROM_NPC" id = "0x5A7">
+                <documentation>The same as PAKCS_REPAIR_NPC.</documentation>
+            </enumeration>
             <enumeration value = "PAKWC_SET_ITEM_LIFE" />
 
             <enumeration value = "PAKCS_PARTY_REQ" />
