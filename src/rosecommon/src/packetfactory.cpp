@@ -33,6 +33,7 @@
 #include "isc_alive.h"
 #include "isc_server_register.h"
 #include "isc_shutdown.h"
+#include "isc_gm.h"
 #include "srv_accept_reply.h"
 #include "srv_attack.h"
 #include "srv_billing_message.h"
@@ -106,12 +107,14 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::ISC_ALIVE, IscAlive);
     REGISTER_RECV_PACKET(ePacketType::ISC_SERVER_REGISTER, IscServerRegister);
     REGISTER_RECV_PACKET(ePacketType::ISC_SHUTDOWN, IscShutdown);
+    REGISTER_RECV_PACKET(ePacketType::ISC_GM, IscGm);
 }
 
 void RoseCommon::register_send_packets() {
     REGISTER_SEND_PACKET(ePacketType::ISC_ALIVE, IscAlive);
     REGISTER_SEND_PACKET(ePacketType::ISC_SERVER_REGISTER, IscServerRegister);
     REGISTER_SEND_PACKET(ePacketType::ISC_SHUTDOWN, IscShutdown);
+    REGISTER_SEND_PACKET(ePacketType::ISC_GM, IscGm);
     REGISTER_SEND_PACKET(ePacketType::PAKSS_ACCEPT_REPLY, SrvAcceptReply);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_ATTACK, SrvAttack);
     REGISTER_SEND_PACKET(ePacketType::PAKLC_CHANNEL_LIST_REPLY, SrvChannelListReply);

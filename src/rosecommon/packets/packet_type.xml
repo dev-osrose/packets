@@ -20,6 +20,7 @@
                 <documentation>maps send this packet to the char server every time the status of a client changes</documentation>
             </enumeration>
             <enumeration value = "ISC_SHUTDOWN" />
+            <enumeration value = "ISC_GM" />
             <enumeration value = "ISCEND" />
 
             <!-- CLIENT PACKETS START HERE!!! -->
