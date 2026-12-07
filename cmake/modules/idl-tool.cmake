@@ -24,8 +24,10 @@ set(IDL_PACKET_GENERATOR
   ${IDL_TARGET_DIR}/release/packet_generator${CMAKE_EXECUTABLE_SUFFIX}
 )
 
+# IDL is a workspace: its crates' sources and manifests.
 file(GLOB_RECURSE IDL_RUST_SOURCES
-  ${idl_SOURCE_DIR}/src/*.rs
+  ${idl_SOURCE_DIR}/generator/src/*.rs
+  ${idl_SOURCE_DIR}/schema/src/*.rs
 )
 
 add_custom_command(
@@ -41,6 +43,8 @@ add_custom_command(
   DEPENDS
     ${idl_SOURCE_DIR}/Cargo.toml
     ${idl_SOURCE_DIR}/Cargo.lock
+    ${idl_SOURCE_DIR}/generator/Cargo.toml
+    ${idl_SOURCE_DIR}/schema/Cargo.toml
     ${IDL_RUST_SOURCES}
 
   COMMENT "Building Rust packet_generator"
