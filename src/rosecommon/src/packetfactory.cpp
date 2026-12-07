@@ -27,6 +27,7 @@
 #include "cli_mouse_cmd.h"
 #include "cli_normal_chat.h"
 #include "cli_pickup_item_req.h"
+#include "cli_quest_data_req.h"
 #include "cli_repair_npc.h"
 #include "cli_repair_use_item.h"
 #include "cli_ride_request.h"
@@ -120,6 +121,7 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_MOUSE_CMD, CliMouseCmd);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_NORMAL_CHAT, CliNormalChat);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_PICKUP_ITEM_REQ, CliPickupItemReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_QUEST_DATA_REQ, CliQuestDataReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_REPAIR_NPC, CliRepairNpc);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_REPAIR_USE_ITEM, CliRepairUseItem);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_RIDE_REQUEST, CliRideRequest);
