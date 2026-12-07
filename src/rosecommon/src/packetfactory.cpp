@@ -37,6 +37,7 @@
 #include "cli_skill_level_req.h"
 #include "cli_stat_add_req.h"
 #include "cli_revive_req.h"
+#include "cli_revive_set_pos.h"
 #include "cli_select_char_req.h"
 #include "cli_shout_chat.h"
 #include "cli_memo.h"
@@ -55,6 +56,7 @@
 #include "cli_trade_item.h"
 #include "cli_wishlist_add.h"
 #include "cli_set_animation.h"
+#include "cli_set_weight_req.h"
 #include "cli_srv_select_req.h"
 #include "cli_stop_moving.h"
 #include "cli_teleport_req.h"
@@ -184,6 +186,8 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_TOGGLE_MOVE, CliToggleMove);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SET_ANIMATION, CliSetAnimation);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_REVIVE_REQ, CliReviveReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_REVIVE_SET_POS, CliReviveSetPos);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SET_WEIGHT_REQ, CliSetWeightReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SELECT_CHAR_REQ, CliSelectCharReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOUT_CHAT, CliShoutChat);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_MEMO, CliMemo);
