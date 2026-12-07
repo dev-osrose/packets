@@ -46,6 +46,8 @@
 #include "cli_allied_shout_chat.h"
 #include "cli_store_trade_req.h"
 #include "cli_toggle_move.h"
+#include "cli_trade.h"
+#include "cli_trade_item.h"
 #include "cli_set_animation.h"
 #include "cli_srv_select_req.h"
 #include "cli_stop_moving.h"
@@ -160,6 +162,8 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SKILL_CAST_POSITION, CliSkillCastPosition);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SKILL_LEVEL_REQ, CliSkillLevelReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_STORE_TRADE_REQ, CliStoreTradeReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_TRADE, CliTrade);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_TRADE_ITEM, CliTradeItem);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_TOGGLE_MOVE, CliToggleMove);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SET_ANIMATION, CliSetAnimation);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_REVIVE_REQ, CliReviveReq);
