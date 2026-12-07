@@ -88,6 +88,20 @@
 #include "srv_stat_add_reply.h"
 #include "srv_equip_projectile.h"
 #include "srv_stop.h"
+#include "cli_party_req.h"
+#include "cli_party_reply.h"
+#include "cli_party_rule.h"
+#include "cli_party_chat.h"
+#include "isc_party.h"
+#include "isc_party_event.h"
+#include "srv_party_req.h"
+#include "srv_party_reply.h"
+#include "srv_party_member.h"
+#include "srv_party_rule.h"
+#include "srv_party_levelexp.h"
+#include "srv_party_member_update.h"
+#include "srv_party_chat.h"
+#include "srv_party_item.h"
 
 using namespace RoseCommon;
 using namespace RoseCommon::Packet;
@@ -146,6 +160,12 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::ISC_SERVER_REGISTER, IscServerRegister);
     REGISTER_RECV_PACKET(ePacketType::ISC_SHUTDOWN, IscShutdown);
     REGISTER_RECV_PACKET(ePacketType::ISC_GM, IscGm);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_PARTY_REQ, CliPartyReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_PARTY_REPLY, CliPartyReply);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_PARTY_RULE, CliPartyRule);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_PARTY_CHAT, CliPartyChat);
+    REGISTER_RECV_PACKET(ePacketType::ISC_PARTY, IscParty);
+    REGISTER_RECV_PACKET(ePacketType::ISC_PARTY_EVENT, IscPartyEvent);
 }
 
 void RoseCommon::register_send_packets() {
@@ -188,4 +208,14 @@ void RoseCommon::register_send_packets() {
     REGISTER_SEND_PACKET(ePacketType::PAKWC_WHISPER_CHAT, SrvWhisperChat);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_EQUIP_PROJECTILE, SrvEquipProjectile);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_STOP, SrvStop);
+    REGISTER_SEND_PACKET(ePacketType::ISC_PARTY, IscParty);
+    REGISTER_SEND_PACKET(ePacketType::ISC_PARTY_EVENT, IscPartyEvent);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_REQ, SrvPartyReq);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_REPLY, SrvPartyReply);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_MEMBER, SrvPartyMember);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_RULE, SrvPartyRule);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_LEVELEXP, SrvPartyLevelexp);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_MEMBER_UPDATE, SrvPartyMemberUpdate);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_CHAT, SrvPartyChat);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_ITEM, SrvPartyItem);
 }

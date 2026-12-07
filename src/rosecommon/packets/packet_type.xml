@@ -21,6 +21,12 @@
             </enumeration>
             <enumeration value = "ISC_SHUTDOWN" />
             <enumeration value = "ISC_GM" />
+            <enumeration value = "ISC_PARTY">
+                <documentation>the character server's party state for one member, to its map</documentation>
+            </enumeration>
+            <enumeration value = "ISC_PARTY_EVENT">
+                <documentation>a member's level or its party's kill, to the character server</documentation>
+            </enumeration>
             <enumeration value = "ISCEND" />
 
             <!-- CLIENT PACKETS START HERE!!! -->

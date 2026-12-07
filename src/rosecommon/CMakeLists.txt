@@ -132,6 +132,8 @@ set(IDL_FILES
   packets/isc_transfer_char.xml
   packets/isc_shutdown.xml
   packets/isc_gm.xml
+  packets/isc_party.xml
+  packets/isc_party_event.xml
   packets/srv_accept_reply.xml
   packets/srv_allied_chat.xml
   packets/srv_allied_shout_chat.xml
