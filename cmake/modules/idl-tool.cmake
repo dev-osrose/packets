@@ -11,7 +11,7 @@ endif()
 FetchContent_Declare(
   idl
   GIT_REPOSITORY https://github.com/dev-osrose/IDL.git
-  GIT_TAG f36b43cb84badba6452a90f75d5cfc40d63248fd
+  GIT_TAG 83a51d11ec8dea1306cc8e75500066a9b56ee930
 )
 
 FetchContent_MakeAvailable(idl)
