@@ -1,0 +1,15 @@
+<packet ePacketType = "ISC_CLAN">
+    <documentation>A member's clan, from the character server to its map by
+        its name: the clan as others see it (an id of 0: in none now), for
+        the map to keep and show around it (PAKWC_CLAN_COMMAND SET and the
+        player packets' clan tail), with its score, money, members, skills
+        and the member's contribution for quests; and `refund`, the
+        founding fee to give back when founding a clan failed (the
+        original's CheckClanCreateCondition step 2).</documentation>
+    <include path = "string" system = "true" />
+    <includeXml path = "clan.xml" />
+
+    <element name = "clan" type = "MyClan" />
+    <element name = "name" type = "std::string" />
+    <element name = "refund" type = "int64_t" default = "0" />
+</packet>

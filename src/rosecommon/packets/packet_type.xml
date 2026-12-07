@@ -21,6 +21,24 @@
             </enumeration>
             <enumeration value = "ISC_SHUTDOWN" />
             <enumeration value = "ISC_GM" />
+            <enumeration value = "ISC_PARTY">
+                <documentation>the character server's party state for one member, to its map</documentation>
+            </enumeration>
+            <enumeration value = "ISC_PARTY_EVENT">
+                <documentation>a member's level or its party's kill, to the character server</documentation>
+            </enumeration>
+            <enumeration value = "ISC_PARTY_WARP">
+                <documentation>a party's warp, to a member's map by its name</documentation>
+            </enumeration>
+            <enumeration value = "ISC_CLAN">
+                <documentation>a member's clan as others see it, to its map by its name</documentation>
+            </enumeration>
+            <enumeration value = "ISC_CLAN_ADJUST">
+                <documentation>a quest's change to a member's clan, to the character server</documentation>
+            </enumeration>
+            <enumeration value = "ISC_REVIVE_PROTECTION">
+                <documentation>a revive's protection, to the map the character goes on to</documentation>
+            </enumeration>
             <enumeration value = "ISCEND" />
 
             <!-- CLIENT PACKETS START HERE!!! -->

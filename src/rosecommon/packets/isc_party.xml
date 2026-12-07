@@ -1,0 +1,25 @@
+<packet ePacketType = "ISC_PARTY">
+    <documentation>The character server's party state for one member, sent
+        to the map that has that member: the party (0 when the member is in
+        none), who leads, its rule, level and exp, its members' average
+        level, and every member (the leader first) by character id and
+        name. Maps share kill exp and drops
+        among a party's members and tell the others of a member's changes
+        with it.</documentation>
+    <include path = "string" system = "true" />
+
+    <element name = "party" type = "uint32_t" />
+    <element name = "leader" type = "uint32_t" />
+    <element name = "rule" type = "uint8_t" />
+    <element name = "level" type = "uint8_t" />
+    <element name = "exp" type = "uint32_t" />
+    <element name = "average_level" type = "uint16_t" />
+    <element name = "members" type = "Member" occurs = "unbounded" occursSize = "uint8_t" />
+
+    <complexType name = "Member">
+        <sequence>
+            <element name = "char_id" type = "uint32_t" />
+            <element name = "name" type = "std::string" />
+        </sequence>
+    </complexType>
+</packet>

@@ -1,68 +1,66 @@
 <packet ePacketType = "PAKCC_MESSENGER">
-    <!-- TOOD: Pending IDL union enhancements 7/17/2019 
+    <documentation>The friends list (`tag_MCMD_HEADER`, `MSGR_CMD_*`), on the
+        world server's connection: a request to add the asker (by name, with
+        an index the answer carries back), a friend added (its tag, status and
+        name), a request refused, a name not online, the whole list (the
+        client clears its own on it), or a friend's new status
+        (`FRIEND_STATUS_*`: 7 online, 8 offline, 0x81 took me off its list).</documentation>
     <include path = "string" system = "true" />
 
     <element name = "action" type = "MessengerAction" />
-    <element name = "slot" type = "uint8_t" />
-    <element name = "id" type = "int32_t" />
-    <element name = "data" type = "MessengerData" />
+    <choice selector = "action">
+        <sequence case = "ADD_REQUEST">
+            <element name = "index" type = "uint16_t" />
+            <element name = "name" type = "std::string" />
+        </sequence>
+        <sequence case = "ADD_ACCEPT">
+            <element name = "tag" type = "uint32_t" />
+            <element name = "status" type = "MessengerStatus" />
+            <element name = "name" type = "std::string" />
+        </sequence>
+        <sequence case = "ADD_REJECT">
+            <element name = "name" type = "std::string" />
+        </sequence>
+        <sequence case = "NOT_FOUND">
+            <element name = "name" type = "std::string" />
+        </sequence>
+        <sequence case = "LIST">
+            <element name = "friends" type = "MessengerFriend" occurs = "unbounded" occursSize = "uint8_t" />
+        </sequence>
+        <sequence case = "CHANGE_STATUS">
+            <element name = "tag" type = "uint32_t" />
+            <element name = "status" type = "MessengerStatus" />
+        </sequence>
+    </choice>
 
     <simpleType name = "MessengerAction">
         <restriction base = "uint8_t">
-            <enumeration value = "ADD_REQUEST" />
+            <enumeration value = "ADD_REQUEST" id = "1" />
             <enumeration value = "ADD_ACCEPT" />
             <enumeration value = "ADD_REJECT" />
             <enumeration value = "NOT_FOUND" />
             <enumeration value = "DELETE" />
             <enumeration value = "LIST" />
-            <enumeration value = "DECLINE" />
+            <enumeration value = "REFUSE" />
             <enumeration value = "CHANGE_STATUS" />
-            <enumeration value = "LOGIN" id = "0x80" />
-            <enumeration value = "LOGOUT" />
         </restriction>
     </simpleType>
 
-    <complexType name = "MessengerData">
-        <choice>
-            <sequence inline = "true">
-                <element name = "add_request_id" type = "uint16_t" />
-                <element name = "add_request_name" type = "std::string" ref = "true" />
-            </sequence>
-            <sequence inline = "true">
-                <element name = "add_reply_tag" type = "uint16_t" />
-                <element name = "add_reply_status" type = "MessengerStatus" />
-                <element name = "add_reply_name" type = "std::string" ref = "true" />
-            </sequence>
-            <sequence inline = "true">
-                <element name = "status_tag" type = "uint16_t" />
-                <element name = "status" type = "MessengerStatus" />
-            </element>
-            <element name = "friends" occurs="unbounded" occurSize = "uint8_t" type = "MessengerFriend" />
-        </choice>
-    </complexType>
-
     <simpleType name = "MessengerStatus">
         <restriction base = "uint8_t">
-            <enumeration value = "NORMAL" />
-            <enumeration value = "HUNT" />
-            <enumeration value = "STORE" />
-            <enumeration value = "QUEST" />
-            <enumeration value = "EAT" />
-            <enumeration value = "REST" />
-            <enumeration value = "ONLINE" />
+            <enumeration value = "ONLINE" id = "7" />
             <enumeration value = "OFFLINE" />
-            <enumeration value = "HIDDEN" />
-            <enumeration value = "REJECTED" id = "0x80" />
+            <enumeration value = "REFUSE_MESSAGES" />
+            <enumeration value = "REFUSED" id = "0x80" />
             <enumeration value = "DELETED" />
         </restriction>
     </simpleType>
 
     <complexType name = "MessengerFriend">
         <sequence>
-            <element name = "tag" type = "uint16_t" />
+            <element name = "tag" type = "uint32_t" />
             <element name = "status" type = "MessengerStatus" />
-            <element name = "name" type = "std::string" ref = "true" /> 
+            <element name = "name" type = "std::string" />
         </sequence>
     </complexType>
-    -->
 </packet>

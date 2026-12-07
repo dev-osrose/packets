@@ -1,0 +1,8 @@
+<packet ePacketType = "ISC_REVIVE_PROTECTION">
+    <documentation>A character revived onto a PvP map run by another map
+        server, to that map: nobody hurts it for `ms` more once it is
+        there (ING_REVIVE), as on its own map.</documentation>
+
+    <element name = "charId" type = "uint32_t" />
+    <element name = "ms" type = "uint32_t" />
+</packet>

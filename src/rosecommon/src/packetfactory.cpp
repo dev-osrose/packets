@@ -39,8 +39,21 @@
 #include "cli_revive_req.h"
 #include "cli_select_char_req.h"
 #include "cli_shout_chat.h"
+#include "cli_memo.h"
+#include "cli_messenger.h"
+#include "cli_messenger_chat.h"
+#include "cli_allied_chat.h"
+#include "cli_allied_shout_chat.h"
 #include "cli_store_trade_req.h"
+#include "cli_shop_buy_req.h"
+#include "cli_shop_close.h"
+#include "cli_shop_list_req.h"
+#include "cli_shop_open.h"
+#include "cli_shop_sell_req.h"
 #include "cli_toggle_move.h"
+#include "cli_trade.h"
+#include "cli_trade_item.h"
+#include "cli_wishlist_add.h"
 #include "cli_set_animation.h"
 #include "cli_srv_select_req.h"
 #include "cli_stop_moving.h"
@@ -80,6 +93,7 @@
 #include "srv_used_item_to_repair.h"
 #include "srv_set_animation.h"
 #include "srv_shout_chat.h"
+#include "srv_announce_chat.h"
 #include "srv_set_hp_and_mp.h"
 #include "srv_srv_select_reply.h"
 #include "srv_switch_server.h"
@@ -88,6 +102,32 @@
 #include "srv_stat_add_reply.h"
 #include "srv_equip_projectile.h"
 #include "srv_stop.h"
+#include "cli_party_req.h"
+#include "cli_party_reply.h"
+#include "cli_party_rule.h"
+#include "cli_party_chat.h"
+#include "isc_party.h"
+#include "isc_party_event.h"
+#include "isc_party_warp.h"
+#include "isc_clan.h"
+#include "isc_clan_adjust.h"
+#include "isc_revive_protection.h"
+#include "srv_global_flags.h"
+#include "cli_chatroom.h"
+#include "cli_chatroom_message.h"
+#include "cli_clan_chat.h"
+#include "cli_clan_command.h"
+#include "cli_clan_icon_req.h"
+#include "cli_clan_icon_set.h"
+#include "cli_clan_icon_timestamp.h"
+#include "srv_party_req.h"
+#include "srv_party_reply.h"
+#include "srv_party_member.h"
+#include "srv_party_rule.h"
+#include "srv_party_levelexp.h"
+#include "srv_party_member_update.h"
+#include "srv_party_chat.h"
+#include "srv_party_item.h"
 
 using namespace RoseCommon;
 using namespace RoseCommon::Packet;
@@ -130,11 +170,27 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SKILL_CAST_POSITION, CliSkillCastPosition);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SKILL_LEVEL_REQ, CliSkillLevelReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_STORE_TRADE_REQ, CliStoreTradeReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_TRADE, CliTrade);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_TRADE_ITEM, CliTradeItem);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_WISHLIST_ADD, CliWishlistAdd);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_OPEN, CliShopOpen);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_CLOSE, CliShopClose);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_LIST_REQ, CliShopListReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_BUY_REQ, CliShopBuyReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_SELL_REQ, CliShopSellReq);
+    // The client sends its sells under the reply's number (the original's
+    // shared 0x7c6): read as a sell.
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_BUYSELL_REPLY, CliShopSellReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_TOGGLE_MOVE, CliToggleMove);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SET_ANIMATION, CliSetAnimation);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_REVIVE_REQ, CliReviveReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SELECT_CHAR_REQ, CliSelectCharReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOUT_CHAT, CliShoutChat);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_MEMO, CliMemo);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_MESSENGER, CliMessenger);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_MESSENGER_CHAT, CliMessengerChat);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_ALLIED_CHAT, CliAlliedChat);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_ALLIED_SHOUT_CHAT, CliAlliedShoutChat);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SRV_SELECT_REQ, CliSrvSelectReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_STOP_MOVING, CliStopMoving);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_STAT_ADD_REQ, CliStatAddReq);
@@ -146,6 +202,23 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::ISC_SERVER_REGISTER, IscServerRegister);
     REGISTER_RECV_PACKET(ePacketType::ISC_SHUTDOWN, IscShutdown);
     REGISTER_RECV_PACKET(ePacketType::ISC_GM, IscGm);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_PARTY_REQ, CliPartyReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_PARTY_REPLY, CliPartyReply);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_PARTY_RULE, CliPartyRule);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_PARTY_CHAT, CliPartyChat);
+    REGISTER_RECV_PACKET(ePacketType::ISC_PARTY, IscParty);
+    REGISTER_RECV_PACKET(ePacketType::ISC_PARTY_EVENT, IscPartyEvent);
+    REGISTER_RECV_PACKET(ePacketType::ISC_PARTY_WARP, IscPartyWarp);
+    REGISTER_RECV_PACKET(ePacketType::ISC_CLAN, IscClan);
+    REGISTER_RECV_PACKET(ePacketType::ISC_REVIVE_PROTECTION, IscReviveProtection);
+    REGISTER_RECV_PACKET(ePacketType::ISC_CLAN_ADJUST, IscClanAdjust);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_COMMAND, CliClanCommand);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_CHAT, CliClanChat);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_ICON_SET, CliClanIconSet);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_ICON_REQ, CliClanIconReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_ICON_TIMESTAMP, CliClanIconTimestamp);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CHATROOM, CliChatroom);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CHATROOM_MESSAGE, CliChatroomMessage);
 }
 
 void RoseCommon::register_send_packets() {
@@ -180,6 +253,7 @@ void RoseCommon::register_send_packets() {
     REGISTER_SEND_PACKET(ePacketType::PAKWC_REPAIRED_FROM_NPC, SrvRepairedFromNpc);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_USED_ITEM_TO_REPAIR, SrvUsedItemToRepair);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_SHOUT_CHAT, SrvShoutChat);
+    REGISTER_SEND_PACKET(ePacketType::PAKSW_ANNOUNCE_CHAT, SrvAnnounceChat);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_STAT_ADD_REPLY, SrvStatAddReply);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_SET_HP_AND_MP, SrvSetHpAndMp);
     REGISTER_SEND_PACKET(ePacketType::PAKLC_SRV_SELECT_REPLY, SrvSrvSelectReply);
@@ -188,4 +262,19 @@ void RoseCommon::register_send_packets() {
     REGISTER_SEND_PACKET(ePacketType::PAKWC_WHISPER_CHAT, SrvWhisperChat);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_EQUIP_PROJECTILE, SrvEquipProjectile);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_STOP, SrvStop);
+    REGISTER_SEND_PACKET(ePacketType::ISC_PARTY, IscParty);
+    REGISTER_SEND_PACKET(ePacketType::ISC_PARTY_EVENT, IscPartyEvent);
+    REGISTER_SEND_PACKET(ePacketType::ISC_PARTY_WARP, IscPartyWarp);
+    REGISTER_SEND_PACKET(ePacketType::ISC_CLAN, IscClan);
+    REGISTER_SEND_PACKET(ePacketType::ISC_CLAN_ADJUST, IscClanAdjust);
+    REGISTER_SEND_PACKET(ePacketType::ISC_REVIVE_PROTECTION, IscReviveProtection);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_GLOBAL_FLAGS, SrvGlobalFlags);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_REQ, SrvPartyReq);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_REPLY, SrvPartyReply);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_MEMBER, SrvPartyMember);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_RULE, SrvPartyRule);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_LEVELEXP, SrvPartyLevelexp);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_MEMBER_UPDATE, SrvPartyMemberUpdate);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_CHAT, SrvPartyChat);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_ITEM, SrvPartyItem);
 }

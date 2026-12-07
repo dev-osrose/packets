@@ -132,6 +132,12 @@ set(IDL_FILES
   packets/isc_transfer_char.xml
   packets/isc_shutdown.xml
   packets/isc_gm.xml
+  packets/isc_party.xml
+  packets/isc_party_event.xml
+  packets/isc_party_warp.xml
+  packets/isc_clan.xml
+  packets/isc_clan_adjust.xml
+  packets/isc_revive_protection.xml
   packets/srv_accept_reply.xml
   packets/srv_allied_chat.xml
   packets/srv_allied_shout_chat.xml
@@ -180,6 +186,7 @@ set(IDL_FILES
   packets/srv_logout_reply.xml
   packets/srv_memo.xml
   packets/srv_messenger.xml
+  packets/srv_messenger_chat.xml
   packets/srv_mob_char.xml
   packets/srv_mouse_cmd.xml
   packets/srv_move.xml

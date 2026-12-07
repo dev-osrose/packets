@@ -1,0 +1,18 @@
+<packet ePacketType = "ISC_PARTY_EVENT">
+    <documentation>What a map tells the character server about a party
+        member (the packet's originator): it went up to `level` (LEVEL), or
+        its party, which it leads, killed a monster of `level` near it on a
+        map whose party exp factors (`PartyExpA`, `PartyExpB` in zone_data)
+        are `a` and `b` (KILL).</documentation>
+    <element name = "kind" type = "Kind" />
+    <element name = "level" type = "uint16_t" />
+    <element name = "a" type = "int32_t" />
+    <element name = "b" type = "int32_t" />
+
+    <simpleType name = "Kind">
+        <restriction base = "uint8_t">
+            <enumeration value = "LEVEL" />
+            <enumeration value = "KILL" />
+        </restriction>
+    </simpleType>
+</packet>

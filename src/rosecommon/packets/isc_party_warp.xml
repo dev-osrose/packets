@@ -1,0 +1,9 @@
+<packet ePacketType = "ISC_PARTY_WARP">
+    <documentation>A party's warp (a quest reward's, the original's
+        CParty::Warp_USERS): to a member, on whichever map it is, sent by its
+        name through the character server; the member goes to (`x`, `y`) on
+        `map`.</documentation>
+    <element name = "map" type = "uint16_t" />
+    <element name = "x" type = "float" />
+    <element name = "y" type = "float" />
+</packet>
