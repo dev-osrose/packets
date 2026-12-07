@@ -103,6 +103,8 @@
 #include "isc_party_warp.h"
 #include "isc_clan.h"
 #include "isc_clan_adjust.h"
+#include "cli_chatroom.h"
+#include "cli_chatroom_message.h"
 #include "cli_clan_chat.h"
 #include "cli_clan_command.h"
 #include "cli_clan_icon_req.h"
@@ -193,6 +195,8 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_ICON_SET, CliClanIconSet);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_ICON_REQ, CliClanIconReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_ICON_TIMESTAMP, CliClanIconTimestamp);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CHATROOM, CliChatroom);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CHATROOM_MESSAGE, CliChatroomMessage);
 }
 
 void RoseCommon::register_send_packets() {
