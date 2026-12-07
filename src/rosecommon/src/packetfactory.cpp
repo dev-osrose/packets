@@ -39,6 +39,7 @@
 #include "cli_revive_req.h"
 #include "cli_select_char_req.h"
 #include "cli_shout_chat.h"
+#include "cli_memo.h"
 #include "cli_messenger.h"
 #include "cli_messenger_chat.h"
 #include "cli_allied_chat.h"
@@ -155,6 +156,7 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_REVIVE_REQ, CliReviveReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SELECT_CHAR_REQ, CliSelectCharReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOUT_CHAT, CliShoutChat);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_MEMO, CliMemo);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_MESSENGER, CliMessenger);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_MESSENGER_CHAT, CliMessengerChat);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_ALLIED_CHAT, CliAlliedChat);
