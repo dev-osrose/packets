@@ -45,9 +45,15 @@
 #include "cli_allied_chat.h"
 #include "cli_allied_shout_chat.h"
 #include "cli_store_trade_req.h"
+#include "cli_shop_buy_req.h"
+#include "cli_shop_close.h"
+#include "cli_shop_list_req.h"
+#include "cli_shop_open.h"
+#include "cli_shop_sell_req.h"
 #include "cli_toggle_move.h"
 #include "cli_trade.h"
 #include "cli_trade_item.h"
+#include "cli_wishlist_add.h"
 #include "cli_set_animation.h"
 #include "cli_srv_select_req.h"
 #include "cli_stop_moving.h"
@@ -166,6 +172,15 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_STORE_TRADE_REQ, CliStoreTradeReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_TRADE, CliTrade);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_TRADE_ITEM, CliTradeItem);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_WISHLIST_ADD, CliWishlistAdd);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_OPEN, CliShopOpen);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_CLOSE, CliShopClose);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_LIST_REQ, CliShopListReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_BUY_REQ, CliShopBuyReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_SELL_REQ, CliShopSellReq);
+    // The client sends its sells under the reply's number (the original's
+    // shared 0x7c6): read as a sell.
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOP_BUYSELL_REPLY, CliShopSellReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_TOGGLE_MOVE, CliToggleMove);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SET_ANIMATION, CliSetAnimation);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_REVIVE_REQ, CliReviveReq);
