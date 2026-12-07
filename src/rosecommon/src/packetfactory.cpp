@@ -104,6 +104,9 @@
 #include "isc_clan.h"
 #include "cli_clan_chat.h"
 #include "cli_clan_command.h"
+#include "cli_clan_icon_req.h"
+#include "cli_clan_icon_set.h"
+#include "cli_clan_icon_timestamp.h"
 #include "srv_party_req.h"
 #include "srv_party_reply.h"
 #include "srv_party_member.h"
@@ -185,6 +188,9 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::ISC_CLAN, IscClan);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_COMMAND, CliClanCommand);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_CHAT, CliClanChat);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_ICON_SET, CliClanIconSet);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_ICON_REQ, CliClanIconReq);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_ICON_TIMESTAMP, CliClanIconTimestamp);
 }
 
 void RoseCommon::register_send_packets() {
