@@ -30,6 +30,9 @@
             <enumeration value = "ISC_PARTY_WARP">
                 <documentation>a party's warp, to a member's map by its name</documentation>
             </enumeration>
+            <enumeration value = "ISC_CLAN">
+                <documentation>a member's clan as others see it, to its map by its name</documentation>
+            </enumeration>
             <enumeration value = "ISCEND" />
 
             <!-- CLIENT PACKETS START HERE!!! -->
