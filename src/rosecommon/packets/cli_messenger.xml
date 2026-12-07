@@ -1,53 +1,46 @@
 <packet ePacketType = "PAKCS_MESSENGER">
-    <!-- TOOD: Pending IDL union enhancements 7/17/2019 
+    <documentation>A friends list request (`tag_MCMD_HEADER`, `MSGR_CMD_*`),
+        sent on the world server's connection: add the character of a name
+        (it must be online), answer such a request by the asker's name, take a
+        friend off the list by its tag, or block one; a status of one's own.
+        The asker's index in an answer is the one the request carried.</documentation>
     <include path = "string" system = "true" />
 
     <element name = "action" type = "MessengerAction" />
-    <element name = "slot" type = "uint8_t" />
-    <element name = "id" type = "int32_t" />
-    <element name = "data" type = "MessengerData" />
+    <choice selector = "action">
+        <sequence case = "ADD_REQUEST">
+            <element name = "name" type = "std::string" />
+        </sequence>
+        <sequence case = "ADD_ACCEPT">
+            <element name = "index" type = "uint16_t" />
+            <element name = "name" type = "std::string" />
+        </sequence>
+        <sequence case = "ADD_REJECT">
+            <element name = "index" type = "uint16_t" />
+            <element name = "name" type = "std::string" />
+        </sequence>
+        <sequence case = "DELETE">
+            <element name = "tag" type = "uint32_t" />
+        </sequence>
+        <sequence case = "REFUSE">
+            <element name = "tag" type = "uint32_t" />
+        </sequence>
+        <sequence case = "CHANGE_STATUS">
+            <element name = "status" type = "uint8_t" />
+        </sequence>
+        <sequence default = "true" />
+    </choice>
 
     <simpleType name = "MessengerAction">
         <restriction base = "uint8_t">
-            <enumeration value = "ADD_REQUEST" />
+            <enumeration value = "ADD_REQUEST" id = "1" />
             <enumeration value = "ADD_ACCEPT" />
             <enumeration value = "ADD_REJECT" />
             <enumeration value = "NOT_FOUND" />
             <enumeration value = "DELETE" />
             <enumeration value = "LIST" />
-            <enumeration value = "DECLINE" />
+            <enumeration value = "REFUSE" />
             <enumeration value = "CHANGE_STATUS" />
-            <enumeration value = "LOGIN" id = "0x80" />
-            <enumeration value = "LOGOUT" />
         </restriction>
     </simpleType>
-
-    <complexType name = "MessengerData">
-        <choice>
-            <element name = "add_request_name" type = "std::string" ref = "true" />
-            <sequence inline = "true">
-                <element name = "add_reply_tag" type = "uint16_t" />
-                <element name = "add_reply_name" type = "std::string" ref = "true" />
-            </sequence>
-            <element name = "delete_tag" type = "uint16_t" />
-            <element name = "status" type = "MessengerStatus" />
-        </choice>
-    </complexType>
-
-    <simpleType name = "MessengerStatus">
-        <restriction base = "uint8_t">
-            <enumeration value = "NORMAL" />
-            <enumeration value = "HUNT" />
-            <enumeration value = "STORE" />
-            <enumeration value = "QUEST" />
-            <enumeration value = "EAT" />
-            <enumeration value = "REST" />
-            <enumeration value = "ONLINE" />
-            <enumeration value = "OFFLINE" />
-            <enumeration value = "HIDDEN" />
-            <enumeration value = "REJECTED" id = "0x80" />
-            <enumeration value = "DELETED" />
-        </restriction>
-    </simpleType>
-    -->
 </packet>

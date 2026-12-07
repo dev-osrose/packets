@@ -183,6 +183,7 @@ set(IDL_FILES
   packets/srv_logout_reply.xml
   packets/srv_memo.xml
   packets/srv_messenger.xml
+  packets/srv_messenger_chat.xml
   packets/srv_mob_char.xml
   packets/srv_mouse_cmd.xml
   packets/srv_move.xml
