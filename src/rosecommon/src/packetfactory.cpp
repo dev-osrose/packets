@@ -94,6 +94,7 @@
 #include "cli_party_chat.h"
 #include "isc_party.h"
 #include "isc_party_event.h"
+#include "isc_party_warp.h"
 #include "srv_party_req.h"
 #include "srv_party_reply.h"
 #include "srv_party_member.h"
@@ -166,6 +167,7 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_PARTY_CHAT, CliPartyChat);
     REGISTER_RECV_PACKET(ePacketType::ISC_PARTY, IscParty);
     REGISTER_RECV_PACKET(ePacketType::ISC_PARTY_EVENT, IscPartyEvent);
+    REGISTER_RECV_PACKET(ePacketType::ISC_PARTY_WARP, IscPartyWarp);
 }
 
 void RoseCommon::register_send_packets() {
@@ -210,6 +212,7 @@ void RoseCommon::register_send_packets() {
     REGISTER_SEND_PACKET(ePacketType::PAKWC_STOP, SrvStop);
     REGISTER_SEND_PACKET(ePacketType::ISC_PARTY, IscParty);
     REGISTER_SEND_PACKET(ePacketType::ISC_PARTY_EVENT, IscPartyEvent);
+    REGISTER_SEND_PACKET(ePacketType::ISC_PARTY_WARP, IscPartyWarp);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_REQ, SrvPartyReq);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_REPLY, SrvPartyReply);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_MEMBER, SrvPartyMember);

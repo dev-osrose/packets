@@ -27,6 +27,9 @@
             <enumeration value = "ISC_PARTY_EVENT">
                 <documentation>a member's level or its party's kill, to the character server</documentation>
             </enumeration>
+            <enumeration value = "ISC_PARTY_WARP">
+                <documentation>a party's warp, to a member's map by its name</documentation>
+            </enumeration>
             <enumeration value = "ISCEND" />
 
             <!-- CLIENT PACKETS START HERE!!! -->
