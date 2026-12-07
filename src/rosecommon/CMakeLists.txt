@@ -136,6 +136,7 @@ set(IDL_FILES
   packets/isc_party_event.xml
   packets/isc_party_warp.xml
   packets/isc_clan.xml
+  packets/isc_clan_adjust.xml
   packets/srv_accept_reply.xml
   packets/srv_allied_chat.xml
   packets/srv_allied_shout_chat.xml

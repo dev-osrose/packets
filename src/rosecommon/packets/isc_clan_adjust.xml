@@ -1,0 +1,32 @@
+<packet ePacketType = "ISC_CLAN_ADJUST">
+    <documentation>A quest's change to a member's clan, from its map to the
+        character server, which applies it, saves it and tells the clan:
+        its level up one, its money or score, the member's contribution
+        (set, added or taken away), or a clan skill learned (until
+        `expires`, in seconds since 1970; 0 for good) or forgotten.</documentation>
+
+    <element name = "change" type = "ClanChange" />
+    <element name = "op" type = "ClanOp" default = "SET" />
+    <element name = "value" type = "int64_t" default = "0" />
+    <element name = "skill" type = "int16_t" default = "0" />
+    <element name = "expires" type = "uint32_t" default = "0" />
+
+    <simpleType name = "ClanChange">
+        <restriction base = "uint8_t">
+            <enumeration value = "LEVEL" id = "0" />
+            <enumeration value = "MONEY" />
+            <enumeration value = "SCORE" />
+            <enumeration value = "CONTRIBUTION" />
+            <enumeration value = "SKILL_ADD" />
+            <enumeration value = "SKILL_REMOVE" />
+        </restriction>
+    </simpleType>
+
+    <simpleType name = "ClanOp">
+        <restriction base = "uint8_t">
+            <enumeration value = "SET" id = "0" />
+            <enumeration value = "ADD" />
+            <enumeration value = "SUB" />
+        </restriction>
+    </simpleType>
+</packet>

@@ -130,26 +130,6 @@
         </restriction>
     </simpleType>
 
-    <complexType name = "MyClan">
-        <documentation>`tag_MY_CLAN`, 152 bytes.</documentation>
-        <sequence>
-            <element name = "id" type = "ClanId" />
-            <element name = "score" type = "int32_t" />
-            <element name = "rate" type = "int32_t" />
-            <element name = "money" type = "int64_t" />
-            <element name = "member_count" type = "int16_t" />
-            <element name = "contribution" type = "int32_t" />
-            <element name = "skills" type = "ClanSkill" occurs = "20" />
-        </sequence>
-    </complexType>
-
-    <complexType name = "ClanSkill">
-        <sequence>
-            <element name = "id" type = "int16_t" />
-            <element name = "expires" type = "uint32_t" />
-        </sequence>
-    </complexType>
-
     <complexType name = "ClanMember">
         <documentation>`tag_CLAN_MEMBER` and the name.</documentation>
         <sequence>

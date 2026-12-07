@@ -33,6 +33,9 @@
             <enumeration value = "ISC_CLAN">
                 <documentation>a member's clan as others see it, to its map by its name</documentation>
             </enumeration>
+            <enumeration value = "ISC_CLAN_ADJUST">
+                <documentation>a quest's change to a member's clan, to the character server</documentation>
+            </enumeration>
             <enumeration value = "ISCEND" />
 
             <!-- CLIENT PACKETS START HERE!!! -->
