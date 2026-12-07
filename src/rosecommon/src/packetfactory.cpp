@@ -105,6 +105,8 @@
 #include "isc_party_warp.h"
 #include "isc_clan.h"
 #include "isc_clan_adjust.h"
+#include "isc_revive_protection.h"
+#include "srv_global_flags.h"
 #include "cli_chatroom.h"
 #include "cli_chatroom_message.h"
 #include "cli_clan_chat.h"
@@ -193,6 +195,7 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::ISC_PARTY_EVENT, IscPartyEvent);
     REGISTER_RECV_PACKET(ePacketType::ISC_PARTY_WARP, IscPartyWarp);
     REGISTER_RECV_PACKET(ePacketType::ISC_CLAN, IscClan);
+    REGISTER_RECV_PACKET(ePacketType::ISC_REVIVE_PROTECTION, IscReviveProtection);
     REGISTER_RECV_PACKET(ePacketType::ISC_CLAN_ADJUST, IscClanAdjust);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_COMMAND, CliClanCommand);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_CLAN_CHAT, CliClanChat);
@@ -249,6 +252,8 @@ void RoseCommon::register_send_packets() {
     REGISTER_SEND_PACKET(ePacketType::ISC_PARTY_WARP, IscPartyWarp);
     REGISTER_SEND_PACKET(ePacketType::ISC_CLAN, IscClan);
     REGISTER_SEND_PACKET(ePacketType::ISC_CLAN_ADJUST, IscClanAdjust);
+    REGISTER_SEND_PACKET(ePacketType::ISC_REVIVE_PROTECTION, IscReviveProtection);
+    REGISTER_SEND_PACKET(ePacketType::PAKWC_GLOBAL_FLAGS, SrvGlobalFlags);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_REQ, SrvPartyReq);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_REPLY, SrvPartyReply);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_PARTY_MEMBER, SrvPartyMember);

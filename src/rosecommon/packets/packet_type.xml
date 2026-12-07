@@ -36,6 +36,9 @@
             <enumeration value = "ISC_CLAN_ADJUST">
                 <documentation>a quest's change to a member's clan, to the character server</documentation>
             </enumeration>
+            <enumeration value = "ISC_REVIVE_PROTECTION">
+                <documentation>a revive's protection, to the map the character goes on to</documentation>
+            </enumeration>
             <enumeration value = "ISCEND" />
 
             <!-- CLIENT PACKETS START HERE!!! -->
