@@ -39,6 +39,8 @@
 #include "cli_revive_req.h"
 #include "cli_select_char_req.h"
 #include "cli_shout_chat.h"
+#include "cli_allied_chat.h"
+#include "cli_allied_shout_chat.h"
 #include "cli_store_trade_req.h"
 #include "cli_toggle_move.h"
 #include "cli_set_animation.h"
@@ -80,6 +82,7 @@
 #include "srv_used_item_to_repair.h"
 #include "srv_set_animation.h"
 #include "srv_shout_chat.h"
+#include "srv_announce_chat.h"
 #include "srv_set_hp_and_mp.h"
 #include "srv_srv_select_reply.h"
 #include "srv_switch_server.h"
@@ -150,6 +153,8 @@ void RoseCommon::register_recv_packets() {
     REGISTER_RECV_PACKET(ePacketType::PAKCS_REVIVE_REQ, CliReviveReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SELECT_CHAR_REQ, CliSelectCharReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SHOUT_CHAT, CliShoutChat);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_ALLIED_CHAT, CliAlliedChat);
+    REGISTER_RECV_PACKET(ePacketType::PAKCS_ALLIED_SHOUT_CHAT, CliAlliedShoutChat);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_SRV_SELECT_REQ, CliSrvSelectReq);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_STOP_MOVING, CliStopMoving);
     REGISTER_RECV_PACKET(ePacketType::PAKCS_STAT_ADD_REQ, CliStatAddReq);
@@ -202,6 +207,7 @@ void RoseCommon::register_send_packets() {
     REGISTER_SEND_PACKET(ePacketType::PAKWC_REPAIRED_FROM_NPC, SrvRepairedFromNpc);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_USED_ITEM_TO_REPAIR, SrvUsedItemToRepair);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_SHOUT_CHAT, SrvShoutChat);
+    REGISTER_SEND_PACKET(ePacketType::PAKSW_ANNOUNCE_CHAT, SrvAnnounceChat);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_STAT_ADD_REPLY, SrvStatAddReply);
     REGISTER_SEND_PACKET(ePacketType::PAKWC_SET_HP_AND_MP, SrvSetHpAndMp);
     REGISTER_SEND_PACKET(ePacketType::PAKLC_SRV_SELECT_REPLY, SrvSrvSelectReply);
